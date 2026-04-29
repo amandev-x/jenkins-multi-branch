@@ -1,0 +1,35 @@
+pipeline {
+    agent any 
+
+    stages {
+
+        stage('Info') {
+            steps {
+                echo "Running on branch: ${env.BRANCH_NAME}"
+            }
+        }
+        stage('Build') {
+            steps {
+                echo "Building ${env.BRANCH_NAME} branch"
+            }
+        }
+        stage('Deploying staging') {
+            when {
+                branch 'staging'
+                
+                steps {
+                    echo "Deploying to staging"
+                }
+            }
+        }
+        stage('Deploying production') {
+            when {
+                branch 'production'
+
+                steps {
+                    echo "Deploying to production"
+                }
+            }
+        }
+    }
+}
